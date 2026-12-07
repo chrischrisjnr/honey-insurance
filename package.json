@@ -1,0 +1,9 @@
+{
+  "name": "talk-it-through",
+  "private": true,
+  "description": "Talk it through: a voice-first home claim. An experiment in more human AI.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.js"
+  }
+}

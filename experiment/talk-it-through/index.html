@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talk it through · An experiment in more human AI · Tuna Studio</title>
+<meta name="description" content="A working demo: a home insurance claim you talk through, not type. An experiment in making AI more human.">
+<meta property="og:title" content="Talk it through: AI that listens like a person">
+<meta property="og:description" content="Lodging a storm claim shouldn't end in a 3,000-character box. Try a claim you just talk through.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF8F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F2553C'/%3E%3Crect x='13' y='7' width='6' height='12' rx='3' fill='white'/%3E%3Cpath d='M9 15a7 7 0 0014 0M16 22v4' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+
+<header class="site">
+  <a class="site-brand" href="../">Tuna Studio <span aria-hidden="true">/</span> <span class="site-sub">Experiments</span></a>
+  <span class="site-tag">Experiment · Voice · Insurance</span>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <p class="eyebrow">Talk it through</p>
+    <h1 class="display">AI doesn’t need to sound smarter.<br><em>It needs to listen better.</em></h1>
+    <p class="lede">Picture standing in a wet living room, phone in one hand, bucket in the other, trying to lodge a storm claim. Today that ends in an empty 3,000-character box. This experiment turns the claim into a conversation: you walk around and talk, and the form fills itself in from your own words.</p>
+    <div class="intro-actions">
+      <a class="cta" href="#demo">Try it now</a>
+      <span class="hint">Works best in Chrome or Safari. Allow the microphone, or just watch the sample.</span>
+    </div>
+  </section>
+
+  <section id="demo" class="demo wrap" aria-label="Interactive demo">
+    <div class="phone-col">
+      <div class="phone" role="region" aria-label="Claim app demo">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div id="screen" class="screen"></div>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <aside class="panel" aria-label="Demo controls and what the AI understood">
+      <div class="panel-block">
+        <h2 class="panel-h">Run the demo</h2>
+        <div class="controls">
+          <button class="ctl ctl-main" type="button" data-global="sample">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Play the sample walk-through
+          </button>
+          <button class="ctl" type="button" data-global="restart">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+            Start over
+          </button>
+          <label class="switch">
+            <input type="checkbox" id="speak-toggle">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            Read the questions aloud
+          </label>
+        </div>
+        <p id="support-note" class="small muted"></p>
+      </div>
+
+      <div class="panel-block grow">
+        <h2 class="panel-h">Thinking out loud</h2>
+        <p class="small muted">What it understood, and the exact words it came from. Nothing is guessed.</p>
+        <ol id="log" class="log" aria-live="polite"><li class="log-empty">Start talking, or play the sample, and you’ll see its working here.</li></ol>
+      </div>
+
+      <div class="panel-block">
+        <h2 class="panel-h">Things to try saying</h2>
+        <ul class="tries">
+          <li>“A pipe burst under the kitchen sink yesterday and the cabinets are swollen.”</li>
+          <li>“Hail smashed the bedroom window last night. Photo.”</li>
+          <li>“Actually, it was Thursday.” <span class="muted">(it takes corrections)</span></li>
+          <li>“I’m really stressed, the kids are scared.”</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="today wrap" aria-labelledby="today-h">
+    <p class="eyebrow">Today</p>
+    <h2 id="today-h" class="h2">Eight screens of questions, then an empty box.</h2>
+    <p class="body-l">This is how lodging a storm claim on mobile works with a real Australian home insurer today. The date defaults to <b>today</b>, not the day of the storm. The story you actually need to tell comes last, in a box that counts down from 3,000 characters.</p>
+    <ol class="steps">
+      <li><span class="step-n">1</span><span class="step-card"><span class="step-q">Start a claim</span></span></li>
+      <li><span class="step-n">2</span><span class="step-card"><span class="step-q">Home, contents or both?</span><span class="opt"></span><span class="opt"></span><span class="opt"></span></span></li>
+      <li><span class="step-n">3</span><span class="step-card"><span class="step-q">When did it happen?</span><span class="field">Today ▾</span></span></li>
+      <li><span class="step-n">4</span><span class="step-card"><span class="step-q">What best describes it?</span><span class="opt"></span><span class="opt"></span><span class="opt"></span><span class="opt"></span><span class="more-opts">+5 more</span></span></li>
+      <li><span class="step-n">5</span><span class="step-card"><span class="step-q">Specific cause</span><span class="opt"></span><span class="opt"></span></span></li>
+      <li><span class="step-n">6</span><span class="step-card"><span class="step-q">Need urgent help?</span><span class="opt"></span><span class="opt"></span></span></li>
+      <li><span class="step-n">7</span><span class="step-card"><span class="step-q">Which rooms or areas?</span><span class="opt"></span><span class="opt"></span><span class="opt"></span></span></li>
+      <li class="step-last"><span class="step-n">8</span><span class="step-card"><span class="step-q">Describe the event</span><span class="box"><span class="caret" aria-hidden="true"></span></span><span class="count">0/3000</span></span></li>
+    </ol>
+    <p class="caption">Redrawn from screen grabs of a real mobile claim flow, December 2026. Simplified for clarity.</p>
+  </section>
+
+  <section class="principles wrap" aria-labelledby="pr-h">
+    <p class="eyebrow">What “more human” means here</p>
+    <h2 id="pr-h" class="h2">Five things a good person on the phone does, that AI usually doesn’t.</h2>
+    <ol class="pr-grid">
+      <li><span class="pr-n">01</span><h3>Ask if you’re okay first</h3><p>The first question is “is everyone safe?”, not your policy number. And if you mention water near a light, it stops to tell you to switch it off.</p></li>
+      <li><span class="pr-n">02</span><h3>Let you tell it your way</h3><p>Out of order, half-finished, with “um”s. People don’t think in form fields, so the form works around you, not the other way round.</p></li>
+      <li><span class="pr-n">03</span><h3>Only ask what it didn’t hear</h3><p>If you already said “Friday night, the twentieth”, it never asks for the date. Every question is asked once, at most.</p></li>
+      <li><span class="pr-n">04</span><h3>Show its working</h3><p>Every detail in your claim links back to the words you said. You can see exactly what it understood, so nothing is quietly made up.</p></li>
+      <li><span class="pr-n">05</span><h3>Wait for your yes</h3><p>Nothing is sent until you’ve read it back and said so. You can fix anything by just saying it again: “actually, it was Thursday.”</p></li>
+    </ol>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-h">
+    <div class="how-grid">
+      <div>
+        <p class="eyebrow">How the demo works</p>
+        <h2 id="how-h" class="h2">The human part is the design, not the horsepower.</h2>
+      </div>
+      <div class="how-body">
+        <p>There is no large language model behind this demo. Your browser turns speech into text, and a few hundred lines of plain rules pick out the date, the cause, the rooms and what’s damaged, along with how you’re feeling. Then it decides what to ask next, and keeps every fact tied to your words.</p>
+        <p>That’s the point. Most of what makes an AI experience feel human is about choices: what to ask first, what not to ask, when to slow down, and when to show its working. A bigger model makes those choices easier to get right. It doesn’t make them for you.</p>
+        <p class="small muted"><b>Privacy:</b> nothing is saved and nothing is sent to us. If you use your voice, your browser’s own speech service turns audio into text (Chrome uses Google’s servers, Safari uses Apple’s). Typing or watching the sample keeps everything on your device.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot wrap">
+  <p><b>Talk it through</b> is a speculative concept by Tuna Studio. It isn’t affiliated with or endorsed by any insurer. No claim is lodged and nothing is stored.</p>
+</footer>
+
+<script src="understand.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
