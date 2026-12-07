@@ -4,6 +4,8 @@
 
 Lodging a storm claim on your phone usually means eight screens of questions, then an empty 3,000-character box, while you stand in a wet room with a bucket in your other hand. *Talk it through* turns the claim into a conversation. You walk around and talk, and the form fills itself in from your own words.
 
+It comes from a real claim. During a storm, while gathering evidence of damage to my own home, I was asked to type out what had gone wrong on my phone. What I wanted was to stay in the room, say what I could see, be prompted for anything missing like the date and time, and have the report written for me. A sample size of one isn't research, but being in that moment was an insight I couldn't ignore.
+
 It's a working demo, not a mock-up. It really listens (through your browser's speech recognition), really works out the claim details, and shows you exactly which of your words each detail came from.
 
 ## What it shows
