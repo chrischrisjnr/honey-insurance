@@ -299,7 +299,7 @@
         '<button type="button" class="pill-btn" data-act="exit">Exit claim</button></div>' +
         '<div class="progress" aria-hidden="true"><span style="width:40%"></span></div>' +
         '<div class="pad stack listen-body">' +
-          '<div class="ask"><p class="eyebrow-sm">Just talk, I’m listening</p><h2 id="prompt" class="prompt scr-h" tabindex="-1" aria-live="polite"></h2></div>' +
+          '<div class="ask"><h2 id="prompt" class="prompt scr-h" tabindex="-1" aria-live="polite"></h2></div>' +
           '<div class="card heard"><p class="label-sm">You’re saying</p><div id="heard"></div></div>' +
           '<div><div class="row-between"><p class="label">Filling in your claim</p><p id="chip-count" class="label-sm"></p></div><div id="chips" class="chips"></div></div>' +
           '<div id="photos" class="photos"></div>' +
@@ -361,11 +361,13 @@
       return '<div class="scr">' + topBar('listen', 80) +
         '<div class="pad stack-l">' +
           '<div class="center stack-s"><h2 class="scr-h title" tabindex="-1">Here’s what we heard</h2>' +
-          '<p>' + (said ? 'From ' + (minutes >= 60 ? Math.floor(minutes / 60) + ' min ' : '') + (minutes % 60) + ' sec of you talking, we’ve answered the claim questions for you. Check them over.' : 'You haven’t told us anything yet. Go back and just start talking.') + '</p></div>' +
+          '<p>' + (!said ? 'You haven’t told us anything yet. Go back and just start talking.'
+            : (minutes >= 15 ? 'From ' + (minutes >= 60 ? Math.floor(minutes / 60) + ' min ' : '') + (minutes % 60 ? (minutes % 60) + ' sec ' : '') + 'of you talking, ' : 'From what you told us, ') +
+              'we’ve answered the claim questions for you. Check them over.') + '</p></div>' +
           '<ul class="card answers">' + answerRows + '</ul>' +
 
           (urgent == null ?
-            '<div class="stack-s"><p class="eyebrow-sm center">One thing we didn’t hear</p>' +
+            '<div class="stack-s">' +
             '<p class="q-big center" id="urgent-q">Do you need urgent help to stop more damage or make your home safe?</p>' +
             '<div class="stack-s" role="radiogroup" aria-labelledby="urgent-q">' + radio('urgent', 'yes', 'Yes', null) + radio('urgent', 'no', 'No', null) + '</div></div>'
           : '<div class="note">' + (urgent ? 'We’ll arrange a builder or restorer for urgent temporary repairs as soon as you lodge.' : 'You don’t need urgent temporary repairs right now. You can change this any time.') +
